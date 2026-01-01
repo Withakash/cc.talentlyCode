@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competitive Coding Practicals – Java</title>
+    <link rel="icon" type="image/x-icon" href="https://photos.app.goo.gl/LDTgPURVsnKRZZ1d7">
+    <!-- Prism.js Tomorrow Night Theme -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css"
+        rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #0a0a0a;
+            --bg-sidebar: #121212;
+            --primary: #007acc;
+            --text-main: #e0e0e0;
+            --text-muted: #999999;
+            --border: #2d2d2d;
+            --editor-bg: #1d1d1d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar - Terminal Style */
+        aside {
+            width: 300px;
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border);
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            background: #181818;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-header h2 {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+        }
+
+        .nav-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem 0.5rem;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 0.6rem 1rem;
+            color: #888;
+            text-decoration: none;
+            font-size: 0.85rem;
+            border-radius: 4px;
+            margin-bottom: 2px;
+            transition: all 0.2s ease;
+            font-family: 'Fira Code', monospace;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .nav-item:hover {
+            background: #252525;
+            color: #fff;
+        }
+
+        .nav-item.active {
+            background: #2d2d2d;
+            color: #4fc1ff;
+            border-left: 3px solid #007acc;
+        }
+
+        /* Content Area */
+        main {
+            margin-left: 300px;
+            flex: 1;
+            padding: 3rem;
+            width: calc(100% - 300px);
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto 3rem auto;
+        }
+
+        .header-content h1 {
+            font-size: 2.2rem;
+            color: #ffffff;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-content p {
+            color: #666;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .search-container {
+            max-width: 900px;
+            margin: 0 auto 3rem auto;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: #1a1a1a;
+            border: 1px solid var(--border);
+            color: #fff;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        #searchInput:focus {
+            border-color: var(--primary);
+        }
+
+        .practical-card {
+            max-width: 900px;
+            margin: 0 auto 6rem auto;
+            scroll-margin-top: 3rem;
+        }
+
+        .practical-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #efefef;
+        }
+
+        /* Prism Customization */
+        .code-window {
+            background: var(--editor-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .window-header {
+            background: #252525;
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .red {
+            background: #ff5f56;
+        }
+
+        .yellow {
+            background: #ffbd2e;
+        }
+
+        .green {
+            background: #27c93f;
+        }
+
+        .copy-btn {
+            background: #333;
+            color: #aaa;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .copy-btn:hover {
+            background: #444;
+            color: #fff;
+        }
+
+        pre[class*="language-"] {
+            margin: 0 !important;
+            padding: 1.5rem !important;
+            background: transparent !important;
+            font-size: 0.92rem !important;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        @media (max-width: 1000px) {
+            aside {
+                display: none;
+            }
+
+            main {
+                margin-left: 0;
+                width: 100%;
+                padding: 1.5rem;
+            }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #222;
+            color: #fff;
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            opacity: 0;
+            transition: 0.3s;
+            border: 1px solid var(--border);
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+        }
+
+        .line-numbers .line-numbers-rows {
+            border-right: 1px solid #2d2d2d;
+        }
+
+        .line-numbers-rows>span:before {
+            color: #666;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside>
+        <div class="sidebar-header">
+            <h2>Explorer</h2>
+        </div>
+        <nav class="nav-list" id="sidebarNav"></nav>
+    </aside>
+
+    <main>
+        <div class="header-content">
+            <h1>Java Competitive Coding</h1>
+            <p  style="color: #5b027e;"; >Complete Collection: 25 Practical Lab</p>
+            <p style="color: #7db1ff;";>Created by Akash Yadav</p>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search practicals (e.g. 'Stack', 'Tree', 'BST')...">
+        </div>
+
+        <div id="practicalsWrapper"></div>
+    </main>
+
+    <a href="#" class="back-to-top" id="btnTop">TOP</a>
+
+    <!-- Prism JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+    <script>
+        const practicals = [
+            {
+                id: 1,
+                title: "Design a MinStack",
+                code: `import java.util.*;
+
+public class Main {
+    static class MinStack {
+        private int capacity;
+        private Stack<Integer> stack;
+        private Stack<Integer> minStack;
+
+        MinStack(int capacity) {
+            this.capacity = capacity;
+            stack = new Stack<>();
+            minStack = new Stack<>();
+        }
+
+        void push(int x) {
+            if (stack.size() == capacity) {
+                System.out.println("Stack Overflow");
+                return;
+            }
+            stack.push(x);
+            if (minStack.isEmpty() || x <= minStack.peek())
+                minStack.push(x);
+            System.out.println(x + " pushed");
+        }
+
+        void pop() {
+            if (stack.isEmpty()) {
+                System.out.println("Stack Underflow");
+                return;
+            }
+            int removed = stack.pop();
+            if (removed == minStack.peek()) {
+                minStack.pop();
+            }
+            System.out.println(removed + " popped");
+        }
+
+        void top() {
+            if (stack.isEmpty()) {
+                System.out.println("Stack Underflow");
+                return;
+            }
+            System.out.println("Top: " + stack.peek());
+        }
+
+        void getMin() {
+            if (minStack.isEmpty()) {
+                System.out.println("Stack Underflow");
+                return;
+            }
+            System.out.println("Min: " + minStack.peek());
+        }
+
+        void display() {
+            if (stack.isEmpty()) {
+                System.out.println("Stack Underflow");
+                return;
+            }
+            System.out.println("Stack Elements (Top to Bottom): " + stack);
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int N = sc.nextInt(); // capacity
+        int Q = sc.nextInt(); // number of operations
+        sc.nextLine();
+
+        MinStack minStack = new MinStack(N);
+
+        for (int i = 0; i < Q; i++) {
+            String[] input = sc.nextLine().split(" ");
+            String command = input[0];
+
+            switch (command) {
+                case "push":
+                    int x = Integer.parseInt(input[1]);
+                    minStack.push(x);
+                    break;
+                case "pop":
+                    minStack.pop();
+                    break;
+                case "top":
+                    minStack.top();
+                    break;
+                case "getMin":
+                    minStack.getMin();
+                    break;
+                case "display":
+                    minStack.display();
+                    break;
+                default:
+                    System.out.println("Invalid Operation");
+            }
+        }
+        sc.close();
+    }
+}`},
+            {
+                id: 2,
+                title: "Evaluate Postfix Expression using Stack",
+                code: `import java.util.*;
+
+public class Main {
+    static class PostfixEvaluator {
+
+        int evaluatePostfix(String[] tokens) {
+            Stack<Integer> stack = new Stack<>();
+
+            for (String token : tokens) {
+                // If token is a number
+                if (Character.isDigit(token.charAt(0))) {
+                    stack.push(Integer.parseInt(token));
+                } else {
+                    // Operator: Pop two elements
+                    if (stack.size() < 2) {
+                        System.out.println("Invalid Expression");
+                        return -1;
+                    }
+                    int b = stack.pop();
+                    int a = stack.pop();
+                    int result = 0;
+
+                    switch (token) {
+                        case "+": result = a + b; break;
+                        case "-": result = a - b; break;
+                        case "*": result = a * b; break;
+                        case "/":
+                            if (b == 0) {
+                                System.out.println("Invalid Expression");
+                                return -1;
+                            }
+                            result = a / b;
+                            break;
+                        default:
+                            System.out.println("Invalid Expression");
+                            return -1;
+                    }
+                    stack.push(result);
+                }
+            }
+
+            // Final result check
+            if (stack.size() != 1) {
+                System.out.println("Invalid Expression");
+                return -1;
+            }
+
+            return stack.pop();
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int N = sc.nextInt();
+        sc.nextLine();
+        String[] tokens = sc.nextLine().split(" ");
+
+        PostfixEvaluator evaluator = new PostfixEvaluator();
+        int result = evaluator.evaluatePostfix(tokens);
+
+        if (result != -1)
+            System.out.println(result);
+        sc.close();
+    } 
+        }`
+            },
+            {
+                id: 3,
+                title: "Next Greater Element",
+                code: `import java.util.*;
+
+public class Main {
+    static class NextGreaterElement {
+
+        int[] findNGE(int[] arr) {
+            int n = arr.length;
+            int[] result = new int[n];
+            Stack<Integer> stack = new Stack<>();
+
+            for (int i = n - 1; i >= 0; i--) {
+                // Pop smaller elements
+                while (!stack.isEmpty() && stack.peek() <= arr[i]) {
+                    stack.pop();
+                }
+
+                // If stack empty -> no greater element
+                if (stack.isEmpty()) {
+                    result[i] = -1;
+                } else {
+                    result[i] = stack.peek();
+                }
+
+                // Push current element to stack
+                stack.push(arr[i]);
+            }
+            return result;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int N = sc.nextInt();
+        int[] arr = new int[N];
+        for (int i = 0; i < N; i++) arr[i] = sc.nextInt();
+
+        NextGreaterElement nge = new NextGreaterElement();
+        int[] result = nge.findNGE(arr);
+
+        for (int val : result) {
+            System.out.print(val + " ");
+        }
+        sc.close();
+    }
+}`
+            },
+            {
+                id: 4,
+                title: "Design a Circular Queue(K)",
+                code: `import java.util.*;
+
+public class Main {
+    static class CircularQueue {
+        private int[] queue;
+        private int front, rear, size, capacity;
+
+        CircularQueue(int k) {
+            capacity = k;
+            queue = new int[capacity];
+            front = 0;
+            rear = -1;
+            size = 0;
+        }
+
+        void enqueue(int x) {
+            if (size == capacity) {
+                System.out.println("Queue Overflow");
+                return;
+            }
+            rear = (rear + 1) % capacity;
+            queue[rear] = x;
+            size++;
+            System.out.println("Enqueued " + x);
+        }
+
+        void dequeue() {
+            if (size == 0) {
+                System.out.println("Queue Underflow");
+                return;
+            }
+            int removed = queue[front];
+            front = (front + 1) % capacity;
+            size--;
+            System.out.println("Dequeued " + removed);
+        }
+
+        void front() {
+            if (size == 0) {
+                System.out.println("Queue Underflow");
+                return;
+            }
+            System.out.println("Front: " + queue[front]);
+        }
+
+        void rear() {
+            if (size == 0) {
+                System.out.println("Queue Underflow");
+                return;
+            }
+            System.out.println("Rear: " + queue[rear]);
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int k = sc.nextInt();
+        int Q = sc.nextInt();
+        sc.nextLine();
+
+        CircularQueue cq = new CircularQueue(k);
+
+        for (int i = 0; i < Q; i++) {
+            String[] input = sc.nextLine().split(" ");
+            String cmd = input[0];
+
+            switch (cmd) {
+                case "enqueue":
+                    int x = Integer.parseInt(input[1]);
+                    cq.enqueue(x);
+                    break;
+                case "dequeue":
+                    cq.dequeue();
+                    break;
+                case "front":
+                    cq.front();
+                    break;
+                case "rear":
+                    cq.rear();
+                    break;
+                default:
+                    System.out.println("Invalid Operation");
+            }
+        }
+
+        sc.close();
+    }
+}`
+            },
+            {
+                id: 5,
+                title: "Convert Infix Expression to Postfix using Queue",
+                code: `import java.util.*;
+
+public class Main {
+    static class InfixToPostfix {
+
+        private int precedence(char c) {
+            switch (c) {
+                case '+':
+                case '-':
+                    return 1;
+                case '*':
+                case '/':
+                    return 2;
+                case '^':
+                    return 3;
+                default:
+                    return -1;
+            }
+        }
+
+        // Helper to check operator
+        private boolean isOperator(char c) {
+            return c == '+' || c == '-' || c == '*' || c == '/' || c == '^';
+        }
+
+        String convert(String expr) {
+            Stack<Character> stack = new Stack<>();
+            Queue<Character> queue = new LinkedList<>();
+
+            // Remove spaces
+            expr = expr.replaceAll("\\s+", "");
+
+            for (char c : expr.toCharArray()) {
+                if (Character.isLetterOrDigit(c)) {
+                    queue.add(c);
+                } else if (c == '(') {
+                    stack.push(c);
+                } else if (c == ')') {
+                    // Pop until '(' is found
+                    while (!stack.isEmpty() && stack.peek() != '(') {
+                        queue.add(stack.pop());
+                    }
+                    if (!stack.isEmpty() && stack.peek() == '(') {
+                        stack.pop(); // remove '('
+                    }
+                } else if (isOperator(c)) {
+                    while (!stack.isEmpty() && isOperator(stack.peek())) {
+                        char top = stack.peek();
+                        if ((c != '^' && precedence(c) <= precedence(top)) ||
+                            (c == '^' && precedence(c) < precedence(top))) {
+                            queue.add(stack.pop());
+                        } else {
+                            break;
+                        }
+                    }
+                    stack.push(c);
+                }
+            }
+
+            // Pop all remaining operators
+            while (!stack.isEmpty()) {
+                queue.add(stack.pop());
+            }
+
+            // Build output
+            StringBuilder result = new StringBuilder();
+            while (!queue.isEmpty()) {
+                result.append(queue.poll()).append(" ");
+            }
+
+            return result.toString().trim();
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String expr = sc.nextLine();
+
+        InfixToPostfix converter = new InfixToPostfix();
+        System.out.println(converter.convert(expr));
+
+        sc.close();
+    }
+}
+`
+            },
+            {
+                id: 6,
+                title: "Product of Three Largest Distinct Elements",
+                code: `import java.util.*;
+
+public class Main {
+    static class ProductOfThreeLargest {
+
+        long findProduct(int[] arr) {
+            // Use a TreeSet to get distinct elements in sorted order
+            Set<Integer> set = new HashSet<>();
+            for (int num : arr) {
+                set.add(num);
+            }
+
+            if (set.size() < 3) {
+                System.out.println("Not enough distinct elements");
+                return -1;
+            }
+
+            // Create Max Heap
+            PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());
+            pq.addAll(set);
+
+            // Extract top 3 elements
+            long a = pq.poll();
+            long b = pq.poll();
+            long c = pq.poll();
+
+            return a * b * c;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int N = sc.nextInt();
+        int[] arr = new int[N];
+        for (int i = 0; i < N; i++) arr[i] = sc.nextInt();
+
+        ProductOfThreeLargest obj = new ProductOfThreeLargest();
+        long result = obj.findProduct(arr);
+
+        if (result != -1)
+            System.out.println(result);
+        sc.close();
+    }
+}`
+            },
+            {
+                id: 7,
+                title: "Merge Two Sorted Linked Lists",
+                code: `import java.util.*;
+
+public class Main {
+
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+    }
+
+    static class MergeSortedLists {
+
+        ListNode mergeTwoLists(ListNode l1, ListNode l2) {
+            ListNode dummy = new ListNode(-1);
+            ListNode tail = dummy;
+
+            while (l1 != null && l2 != null) {
+                if (l1.val <= l2.val) {
+                    tail.next = l1;
+                    l1 = l1.next;
+                } else {
+                    tail.next = l2;
+                    l2 = l2.next;
+                }
+                tail = tail.next;
+            }
+
+            if (l1 != null) tail.next = l1;
+            if (l2 != null) tail.next = l2;
+
+            return dummy.next;
+        }
+
+        void printList(ListNode head) {
+            while (head != null) {
+                System.out.print(head.val);
+                head = head.next;
+                if (head != null) System.out.print(" -> ");
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n1 = sc.nextInt();
+        ListNode head1 = null, tail1 = null;
+        for (int i = 0; i < n1; i++) {
+            int val = sc.nextInt();
+            ListNode node = new ListNode(val);
+            if (head1 == null) head1 = tail1 = node;
+            else { tail1.next = node; tail1 = node; }
+        }
+
+        int n2 = sc.nextInt();
+        ListNode head2 = null, tail2 = null;
+        for (int i = 0; i < n2; i++) {
+            int val = sc.nextInt();
+            ListNode node = new ListNode(val);
+            if (head2 == null) head2 = tail2 = node;
+            else { tail2.next = node; tail2 = node; }
+        }
+
+        MergeSortedLists msl = new MergeSortedLists();
+        ListNode merged = msl.mergeTwoLists(head1, head2);
+        msl.printList(merged);
+        sc.close();
+    }
+}
+`
+            },
+            {
+                id: 8,
+                title: "Find Merge Point of Two Linked Lists",
+                code: `import java.util.*;
+
+public class Main {
+
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+    }
+
+    static class MergePointFinder {
+
+        int findMergePoint(ListNode head1, ListNode head2) {
+            Set<ListNode> visited = new HashSet<>();
+
+            // Store all nodes of first list
+            ListNode temp = head1;
+            while (temp != null) {
+                visited.add(temp);
+                temp = temp.next;
+            }
+
+            // Traverse second list and find intersection
+            temp = head2;
+            while (temp != null) {
+                if (visited.contains(temp)) {
+                    return temp.val;
+                }
+                temp = temp.next;
+            }
+
+            return -1; // No merge point
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n1 = sc.nextInt();
+        int n2 = sc.nextInt();
+
+        // Create first list
+        ListNode head1 = null, tail1 = null;
+        for (int i = 0; i < n1; i++) {
+            ListNode node = new ListNode(sc.nextInt());
+            if (head1 == null) head1 = tail1 = node;
+            else { tail1.next = node; tail1 = node; }
+        }
+
+        // Create second list
+        ListNode head2 = null, tail2 = null;
+        for (int i = 0; i < n2; i++) {
+            ListNode node = new ListNode(sc.nextInt());
+            if (head2 == null) head2 = tail2 = node;
+            else { tail2.next = node; tail2 = node; }
+        }
+
+        // Merge index
+        int k = sc.nextInt();
+        if (k > 0) {
+            ListNode temp = head1;
+            for (int i = 1; i < k && temp != null; i++) temp = temp.next;
+            if (temp != null) tail2.next = temp;
+        }
+
+        MergePointFinder finder = new MergePointFinder();
+        System.out.println(finder.findMergePoint(head1, head2));
+        sc.close();
+    }
+}
+`
+            },
+            {
+                id: 9,
+                title: "Swap Nodes in Pairs",
+                code: `import java.util.*;
+
+public class Main {
+
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) {
+            this.val = val;
+        }
+    }
+
+    static class LinkedListOperations {
+        // Method to swap nodes pairwise
+        public ListNode swapPairs(ListNode head) {
+            if (head == null || head.next == null) return head;
+
+            ListNode dummy = new ListNode(0);
+            dummy.next = head;
+            ListNode prev = dummy;
+
+            while (prev.next != null && prev.next.next != null) {
+                ListNode first = prev.next;
+                ListNode second = prev.next.next;
+
+                first.next = second.next;
+                second.next = first;
+                prev.next = second;
+
+                prev = first;
+            }
+
+            return dummy.next;
+        }
+
+        // Helper to print the linked list
+        public void printList(ListNode head) {
+            ListNode curr = head;
+            while (curr != null) {
+                System.out.print(curr.val + " ");
+                curr = curr.next;
+            }
+            System.out.println();
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+
+        if (n == 0) {
+            System.out.println(" ");
+            return;
+        }
+
+        ListNode head = new ListNode(sc.nextInt());
+        ListNode current = head;
+        for (int i = 1; i < n; i++) {
+            current.next = new ListNode(sc.nextInt());
+            current = current.next;
+        }
+
+        LinkedListOperations ops = new LinkedListOperations();
+        head = ops.swapPairs(head);
+        ops.printList(head);
+    }
+}
+`
+            },
+            {
+                id: 10,
+                title: "Validate Binary Search Tree",
+                code: `import java.util.*;
+
+public class Main {
+
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) {
+            this.val = val;
+        }
+    }
+
+    static class BSTValidator {
+
+        // Method to check if the tree is a valid BST
+        public boolean isValidBST(TreeNode root) {
+            return validate(root, Long.MIN_VALUE, Long.MAX_VALUE);
+        }
+
+        private boolean validate(TreeNode node, long min, long max) {
+            if (node == null) return true;
+            if (node.val <= min || node.val >= max) return false;
+            return validate(node.left, min, node.val) && validate(node.right, node.val, max);
+        }
+    }
+
+    // Build tree from level order input
+    public static TreeNode buildTree(Integer[] arr) {
+        if (arr.length == 0 || arr[0] == null) return null;
+        TreeNode root = new TreeNode(arr[0]);
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.add(root);
+        int i = 1;
+        while (!queue.isEmpty() && i < arr.length) {
+            TreeNode curr = queue.poll();
+            if (i < arr.length && arr[i] != null) {
+                curr.left = new TreeNode(arr[i]);
+                queue.add(curr.left);
+            }
+            i++;
+            if (i < arr.length && arr[i] != null) {
+                curr.right = new TreeNode(arr[i]);
+                queue.add(curr.right);
+            }
+            i++;
+        }
+        return root;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        Integer[] arr = new Integer[n];
+        for (int i = 0; i < n; i++) {
+            int val = sc.nextInt();
+            arr[i] = (val == -1) ? null : val;
+        }
+
+        TreeNode root = buildTree(arr);
+        BSTValidator validator = new BSTValidator();
+        System.out.println(validator.isValidBST(root));
+    }
+}`
+            },
+            {
+                id: 11,
+                title: "Write a Program to Build BST",
+                code: `import java.util.*;
+
+public class Main {
+    
+    // Inner class representing a single node in BST
+    static class Node {
+        int data;
+        Node left, right;
+        
+        Node(int data) {
+            this.data = data;
+            left = right = null;
+        }
+    }
+
+    // BST class containing insert and inorder methods
+    static class BST {
+        Node root;
+        
+        // Insert function
+        Node insert(Node root, int data) {
+            if (root == null) {
+                root = new Node(data);
+                return root;
+            }
+            if (data < root.data)
+                root.left = insert(root.left, data);
+            else if (data > root.data)
+                root.right = insert(root.right, data);
+            return root;
+        }
+        
+        // Inorder Traversal
+        void inorder(Node root) {
+            if (root != null) {
+                inorder(root.left);
+                System.out.print(root.data + " ");
+                inorder(root.right);
+            }
+        }
+    }
+
+    // Main function
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        BST tree = new BST();
+
+        for (int i = 0; i < n; i++) {
+            int val = sc.nextInt();
+            tree.root = tree.insert(tree.root, val);
+        }
+
+        tree.inorder(tree.root);
+        sc.close();
+    }
+}`
+            },
+            {
+                id: 12,
+                title: "Find Maximum Depth of Binary Tree",
+                code: `import java.util.*;
+
+public class Main {
+
+    // Tree Node structure
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) {
+            this.val = val;
+        }
+    }
+
+    // Inner class to compute max depth
+    static class Solution {
+        public int maxDepth(TreeNode root) {
+            if (root == null)
+                return 0;
+            int leftDepth = maxDepth(root.left);
+            int rightDepth = maxDepth(root.right);
+            return Math.max(leftDepth, rightDepth) + 1;
+        }
+    }
+
+    // Helper method to build tree from level order input
+    public static TreeNode buildTree(Integer[] arr) {
+        if (arr.length == 0 || arr[0] == null)
+            return null;
+        TreeNode root = new TreeNode(arr[0]);
+        Queue<TreeNode> q = new LinkedList<>();
+        q.add(root);
+        int i = 1;
+        while (!q.isEmpty() && i < arr.length) {
+            TreeNode current = q.poll();
+            if (i < arr.length && arr[i] != null) {
+                current.left = new TreeNode(arr[i]);
+                q.add(current.left);
+            }
+            i++;
+            if (i < arr.length && arr[i] != null) {
+                current.right = new TreeNode(arr[i]);
+                q.add(current.right);
+            }
+            i++;
+        }
+        return root;
+    }
+
+    // Main Method
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        Integer[] arr = new Integer[n];
+        for (int i = 0; i < n; i++) {
+            int val = sc.nextInt();
+            arr[i] = (val == -1) ? null : val;
+        }
+        TreeNode root = buildTree(arr);
+        Solution sol = new Solution();
+        System.out.println(sol.maxDepth(root));
+    }
+}
+`
+            },
+            {
+                id: 13,
+                title: "Binary Tree Traversals (Inorder, Preorder, Postorder)",
+                code: `import java.util.*;
+
+public class Main {
+
+    // Node structure
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) {
+            this.val = val;
+        }
+    }
+
+    // Inner class containing traversal methods
+    static class TreeTraversal {
+
+        void inorder(TreeNode root) {
+            if (root == null) return;
+            inorder(root.left);
+            System.out.print(root.val + " ");
+            inorder(root.right);
+        }
+
+        void preorder(TreeNode root) {
+            if (root == null) return;
+            System.out.print(root.val + " ");
+            preorder(root.left);
+            preorder(root.right);
+        }
+
+        void postorder(TreeNode root) {
+            if (root == null) return;
+            postorder(root.left);
+            postorder(root.right);
+            System.out.print(root.val + " ");
+        }
+    }
+
+    // Helper to build tree from level order input
+    public static TreeNode buildTree(Integer[] arr) {
+        if (arr.length == 0 || arr[0] == null)
+            return null;
+        TreeNode root = new TreeNode(arr[0]);
+        Queue<TreeNode> q = new LinkedList<>();
+        q.add(root);
+        int i = 1;
+        while (!q.isEmpty() && i < arr.length) {
+            TreeNode curr = q.poll();
+            if (i < arr.length && arr[i] != null) {
+                curr.left = new TreeNode(arr[i]);
+                q.add(curr.left);
+            }
+            i++;
+            if (i < arr.length && arr[i] != null) {
+                curr.right = new TreeNode(arr[i]);
+                q.add(curr.right);
+            }
+            i++;
+        }
+        return root;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        Integer[] arr = new Integer[n];
+        for (int i = 0; i < n; i++) {
+            int val = sc.nextInt();
+            arr[i] = (val == -1) ? null : val;
+        }
+
+        TreeNode root = buildTree(arr);
+        TreeTraversal t = new TreeTraversal();
+
+        // Inorder
+        t.inorder(root);
+        System.out.println();
+        // Preorder
+        t.preorder(root);
+        System.out.println();
+        // Postorder
+        t.postorder(root);
+    }
+}`
+            },
+            {
+                id: 14,
+                title: "Boundary Traversal of Binary Tree",
+                code: `import java.util.*;
+
+public class Main {
+    static class Node {
+        int data;
+        Node left, right;
+        Node(int data) {
+            this.data = data;
+        }
+    }
+
+    static class Solution {
+        public Node insert(Node root, int data) {
+            if (root == null) return new Node(data);
+            if (data < root.data) root.left = insert(root.left, data);
+            else if (data > root.data) root.right = insert(root.right, data);
+            return root;
+        }
+
+        public ArrayList<Integer> boundaryTraversal(Node root) {
+            ArrayList<Integer> res = new ArrayList<>();
+            if (root == null) return res;
+
+            res.add(root.data);
+
+            // Left Boundary (excluding leaves)
+            addLeftBoundary(root.left, res);
+
+            // Leaf Nodes
+            addLeaves(root.left, res);
+            addLeaves(root.right, res);
+
+            // Right Boundary (excluding leaves, reversed)
+            ArrayList<Integer> rightBoundary = new ArrayList<>();
+            addRightBoundary(root.right, rightBoundary);
+            Collections.reverse(rightBoundary);
+            res.addAll(rightBoundary);
+
+            return res;
+        }
+
+        private void addLeftBoundary(Node node, ArrayList<Integer> res) {
+            while (node != null) {
+                if (!isLeaf(node)) res.add(node.data);
+                node = (node.left != null) ? node.left : node.right;
+            }
+        }
+
+        private void addRightBoundary(Node node, ArrayList<Integer> res) {
+            while (node != null) {
+                if (!isLeaf(node)) res.add(node.data);
+                node = (node.right != null) ? node.right : node.left;
+            }
+        }
+
+        private void addLeaves(Node node, ArrayList<Integer> res) {
+            if (node == null) return;
+            if (isLeaf(node)) {
+                res.add(node.data);
+                return;
+            }
+            addLeaves(node.left, res);
+            addLeaves(node.right, res);
+        }
+
+        private boolean isLeaf(Node node) {
+            return node.left == null && node.right == null;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int N = sc.nextInt();
+        Solution sol = new Solution();
+        Node root = null;
+
+        for (int i = 0; i < N; i++) {
+            root = sol.insert(root, sc.nextInt());
+        }
+
+        ArrayList<Integer> result = sol.boundaryTraversal(root);
+        for (int val : result) {
+            System.out.print(val + " ");
+        }
+        sc.close();
+    }
+}
+`
+            },
+            {
+                id: 15,
+                title: "Lowest Common Ancestor in a BST",
+                code: `import java.util.*;
+
+public class Main {
+
+    static class Node {
+        int data;
+        Node left, right;
+        Node(int data) {
+            this.data = data;
+        }
+    }
+
+    static class Solution {
+
+        public Node insert(Node root, int data) {
+            if (root == null)
+                return new Node(data);
+            if (data < root.data)
+                root.left = insert(root.left, data);
+            else if (data > root.data)
+                root.right = insert(root.right, data);
+            return root;
+        }
+
+        public Node lowestCommonAncestor(Node root, int p, int q) {
+            while (root != null) {
+                if (p < root.data && q < root.data)
+                    root = root.left;
+                else if (p > root.data && q > root.data)
+                    root = root.right;
+                else
+                    return root;
+            }
+            return null;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int N = sc.nextInt();
+        Solution sol = new Solution();
+        Node root = null;
+
+        for (int i = 0; i < N; i++) {
+            root = sol.insert(root, sc.nextInt());
+        }
+
+        int p = sc.nextInt();
+        int q = sc.nextInt();
+
+        Node lca = sol.lowestCommonAncestor(root, p, q);
+        if (lca != null)
+            System.out.println(lca.data);
+        else
+            System.out.println("LCA not found");
+
+        sc.close();
+    }
+}`
+            },
+            {
+                id: 16,
+                title: "Check if Two Trees are Mirror images",
+                code: `import java.util.*;
+
+public class Main {
+
+    static class Node {
+        int data;
+        Node left, right;
+        Node(int data) {
+            this.data = data;
+        }
+    }
+
+    static class Solution {
+
+        public Node buildTree(String[] nodes) {
+            if (nodes.length == 0 || nodes[0].equals("-1")) return null;
+            Node root = new Node(Integer.parseInt(nodes[0]));
+            Queue<Node> queue = new LinkedList<>();
+            queue.add(root);
+
+            int i = 1;
+            while (!queue.isEmpty() && i < nodes.length) {
+                Node curr = queue.poll();
+                if (i < nodes.length && !nodes[i].equals("-1")) {
+                    curr.left = new Node(Integer.parseInt(nodes[i]));
+                    queue.add(curr.left);
+                }
+                i++;
+                if (i < nodes.length && !nodes[i].equals("-1")) {
+                    curr.right = new Node(Integer.parseInt(nodes[i]));
+                    queue.add(curr.right);
+                }
+                i++;
+            }
+            return root;
+        }
+
+        public boolean areMirror(Node root1, Node root2) {
+            if (root1 == null && root2 == null) return true;
+            if (root1 == null || root2 == null) return false;
+
+            return (root1.data == root2.data)
+                    && areMirror(root1.left, root2.right)
+                    && areMirror(root1.right, root2.left);
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int N = sc.nextInt();
+        sc.nextLine();
+        String[] tree1 = sc.nextLine().trim().split(" ");
+
+        int M = sc.nextInt();
+        sc.nextLine();
+        String[] tree2 = sc.nextLine().trim().split(" ");
+
+        Solution sol = new Solution();
+        Node root1 = sol.buildTree(tree1);
+        Node root2 = sol.buildTree(tree2);
+
+        System.out.println(sol.areMirror(root1, root2));
+        sc.close();
+    }
+}
+`
+            },
+            {
+                id: 17,
+                title: "Implement a Basic Hash Function with Key-Value Storage",
+                code: `import java.util.*;
+
+public class Main {
+
+    static class HashTable {
+        private final int SIZE = 10;
+        private LinkedList<Entry>[] table;
+
+        static class Entry {
+            String key;
+            int value;
+            Entry(String key, int value) {
+                this.key = key;
+                this.value = value;
+            }
+        }
+
+        @SuppressWarnings("unchecked")
+        public HashTable() {
+            table = new LinkedList[SIZE];
+            for (int i = 0; i < SIZE; i++) {
+                table[i] = new LinkedList<>();
+            }
+        }
+
+    private int hash(String key) {
+    int hash = 0;
+    for (char c : key.toCharArray()) {
+        hash = (hash + c) % SIZE;
+    }
+    return hash;
+}
+
+        public void put(String key, int value) {
+            int index = hash(key);
+            for (Entry e : table[index]) {
+                if (e.key.equals(key)) {
+                    e.value = value;
+                    return;
+                }
+            }
+            table[index].add(new Entry(key, value));
+        }
+
+        public Integer get(String key) {
+            int index = hash(key);
+            for (Entry e : table[index]) {
+                if (e.key.equals(key)) {
+                    return e.value;
+                }
+            }
+            return null;
+        }
+
+        public void display() {
+            for (int i = 0; i < SIZE; i++) {
+                System.out.print(i + ": ");
+                for (Entry e : table[i]) {
+                    System.out.print(e.key + "=" + e.value + " ");
+                }
+                System.out.println();
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int N = sc.nextInt();
+        HashTable ht = new HashTable();
+
+        for (int i = 0; i < N; i++) {
+            String key = sc.next();
+            int value = sc.nextInt();
+            ht.put(key, value);
+        }
+
+        String searchKey = sc.next();
+        ht.display();
+        Integer result = ht.get(searchKey);
+        System.out.println(result != null ? result : "Key not found");
+        sc.close();
+    }
+}
+`
+            },
+            {
+                id: 18,
+                title: "Implement Hash Table using Separate Chaining",
+                code: `import java.util.*;
+
+public class Main {
+
+    // Inner class for key-value pair
+    static class Node {
+        int key, value;
+        Node(int key, int value) {
+            this.key = key;
+            this.value = value;
+        }
+    }
+
+    // Inner class for Hash Table
+    static class HashTable {
+        private int SIZE = 10;
+        private LinkedList<Node>[] table;
+
+        // Constructor
+        HashTable() {
+            table = new LinkedList[SIZE];
+            for (int i = 0; i < SIZE; i++) {
+                table[i] = new LinkedList<>();
+            }
+        }
+
+        // Hash function
+        private int hash(int key) {
+            return key % SIZE;
+        }
+
+        // Insert operation
+        public void insert(int key, int value) {
+            int index = hash(key);
+            for (Node node : table[index]) {
+                if (node.key == key) {
+                    node.value = value; // Update existing
+                    return;
+                }
+            }
+            table[index].add(new Node(key, value));
+        }
+
+        // Delete operation
+        public void delete(int key) {
+            int index = hash(key);
+            Iterator<Node> iterator = table[index].iterator();
+            while (iterator.hasNext()) {
+                Node node = iterator.next();
+                if (node.key == key) {
+                    iterator.remove();
+                    return;
+                }
+            }
+        }
+
+        // Search operation
+        public int search(int key) {
+            int index = hash(key);
+            for (Node node : table[index]) {
+                if (node.key == key) {
+                    return node.value;
+                }
+            }
+            return -1;
+        }
+
+        // Display hash table
+        public void display() {
+            for (int i = 0; i < SIZE; i++) {
+                System.out.print(i + ": ");
+                for (Node node : table[i]) {
+                    System.out.print("[" + node.key + "=" + node.value + "] ");
+                }
+                System.out.println();
+            }
+        }
+    }
+
+    // Main method
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        HashTable hashTable = new HashTable();
+
+        for (int i = 0; i < n; i++) {
+            String operation = sc.next();
+            if (operation.equals("insert")) {
+                int key = sc.nextInt();
+                int value = sc.nextInt();
+                hashTable.insert(key, value);
+            } else if (operation.equals("delete")) {
+                int key = sc.nextInt();
+                hashTable.delete(key);
+            } else if (operation.equals("search")) {
+                int key = sc.nextInt();
+                System.out.println(hashTable.search(key));
+            }
+        }
+        hashTable.display();
+        sc.close();
+    }
+}
+`
+            },
+            {
+                id: 19,
+                title: "Two Sum using HashMap",
+                code: `import java.util.*;
+
+public class Main {
+
+    static class Solution {
+        public int[] twoSum(int[] nums, int target) {
+            Map<Integer, Integer> map = new HashMap<>(); // key: number, value: index
+            for (int i = 0; i < nums.length; i++) {
+                int complement = target - nums[i];
+                if (map.containsKey(complement)) {
+                    return new int[]{map.get(complement), i};
+                }
+                map.put(nums[i], i);
+            }
+            return new int[0]; // no pair found
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] nums = new int[n];
+        for (int i = 0; i < n; i++) {
+            nums[i] = sc.nextInt();
+        }
+        int target = sc.nextInt();
+
+        Solution sol = new Solution();
+        int[] result = sol.twoSum(nums, target);
+
+        if (result.length == 0) {
+            System.out.println("No Pair Found");
+        } else {
+            System.out.println(result[0] + " " + result[1]);
+        }
+        sc.close();
+    }
+}`
+            },
+            {
+                id: 20,
+                title: "Implement Trie (Prefix Tree)",
+                code: `import java.util.*;
+
+public class Main {
+
+    // Inner class representing a Trie node
+    static class TrieNode {
+        Map<Character, TrieNode> children = new HashMap<>();
+        boolean isEndOfWord;
+    }
+
+    // Inner class representing the Trie
+    static class Trie {
+        private TrieNode root;
+
+        public Trie() {
+            root = new TrieNode();
+        }
+
+        // Insert a word
+        public void insert(String word) {
+            TrieNode node = root;
+            for (char c : word.toCharArray()) {
+                node.children.putIfAbsent(c, new TrieNode());
+                node = node.children.get(c);
+            }
+            node.isEndOfWord = true;
+        }
+
+        // Search for a word
+        public boolean search(String word) {
+            TrieNode node = root;
+            for (char c : word.toCharArray()) {
+                if (!node.children.containsKey(c)) {
+                    return false;
+                }
+                node = node.children.get(c);
+            }
+            return node.isEndOfWord;
+        }
+
+        // Remove a word from the Trie
+        public void remove(String word) {
+            removeHelper(root, word, 0);
+        }
+
+        private boolean removeHelper(TrieNode current, String word, int index) {
+            if (index == word.length()) {
+                if (!current.isEndOfWord) {
+                    return false;
+                }
+                current.isEndOfWord = false;
+                return current.children.isEmpty();
+            }
+
+            char ch = word.charAt(index);
+            TrieNode node = current.children.get(ch);
+            if (node == null) {
+                return false;
+            }
+
+            boolean shouldDeleteCurrentNode = removeHelper(node, word, index + 1);
+
+            if (shouldDeleteCurrentNode) {
+                current.children.remove(ch);
+                return current.children.isEmpty() && !current.isEndOfWord;
+            }
+
+            return false;
+        }
+    }
+
+    // Main method
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        Trie trie = new Trie();
+
+        for (int i = 0; i < n; i++) {
+            String operation = sc.next();
+            String word = sc.next();
+
+            switch (operation) {
+                case "insert":
+                    trie.insert(word);
+                    break;
+                case "search":
+                    System.out.println(trie.search(word));
+                    break;
+                case "remove":
+                    trie.remove(word);
+                    break;
+            }
+        }
+
+        System.out.println("All operations completed.");
+        sc.close();
+    }
+}`
+            },
+            {
+                id: 21,
+                title: "Huffman Coding Implementation",
+                code: `import java.util.*;
+
+public class Main {
+    // Node for Huffman tree
+    static class Node {
+        char ch;           // character if leaf, otherwise placeholder
+        int freq;          // frequency
+        char minChar;      // smallest char in the subtree (for tie-breaking)
+        Node left, right;
+
+        // Leaf constructor
+        Node(char ch, int freq) {
+            this.ch = ch;
+            this.freq = freq;
+            this.minChar = ch;
+            this.left = this.right = null;
+        }
+
+        // Internal node constructor
+        Node(int freq, Node left, Node right) {
+            this.ch = '-';
+            this.freq = freq;
+            // minChar is the min of children's minChar (to keep deterministic)
+            this.minChar = (char) Math.min(left.minChar, right.minChar);
+            this.left = left;
+            this.right = right;
+        }
+
+        boolean isLeaf() {
+            return left == null && right == null;
+        }
+    }
+
+    // Comparator: first by freq (asc), then by minChar (desc) to break ties deterministically
+    static class NodeComparator implements Comparator<Node> {
+        public int compare(Node a, Node b) {
+            if (a.freq != b.freq) return a.freq - b.freq;
+            // tie-breaker: minChar descending (so 'b' comes before 'a' when tied)
+            return b.minChar - a.minChar;
+        }
+    }
+
+    // Generate codes by traversing tree
+    static void generateCodes(Node root, String code, Map<Character, String> map) {
+        if (root == null) return;
+        if (root.isLeaf()) {
+            // If tree has only one character, give it code "0"
+            if (code.length() == 0) map.put(root.ch, "0");
+            else map.put(root.ch, code);
+            return;
+        }
+        generateCodes(root.left, code + "0", map);
+        generateCodes(root.right, code + "1", map);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextLine()) return;
+        String text = sc.nextLine().trim();
+        if (text.length() == 0) {
+            System.out.println("Encoded String: ");
+            return;
+        }
+
+        // 1) Build frequency map
+        Map<Character, Integer> freq = new HashMap<>();
+        for (char c : text.toCharArray()) freq.put(c, freq.getOrDefault(c, 0) + 1);
+
+        // 2) Create priority queue with deterministic comparator
+        PriorityQueue<Node> pq = new PriorityQueue<>(new NodeComparator());
+        for (Map.Entry<Character, Integer> e : freq.entrySet()) {
+            pq.add(new Node(e.getKey(), e.getValue()));
+        }
+
+        // Edge: only one distinct character
+        if (pq.size() == 1) {
+            Node only = pq.poll();
+            Map<Character, String> codeMapSingle = new TreeMap<>();
+            codeMapSingle.put(only.ch, "0");
+            for (Map.Entry<Character, String> en : codeMapSingle.entrySet()) {
+                System.out.println(en.getKey() + ": " + en.getValue());
+            }
+            StringBuilder encodedSingle = new StringBuilder();
+            for (char c : text.toCharArray()) encodedSingle.append("0");
+            System.out.println("Encoded String: " + encodedSingle.toString());
+            sc.close();
+            return;
+        }
+
+        // 3) Build Huffman tree
+        while (pq.size() > 1) {
+            Node left = pq.poll();
+            Node right = pq.poll();
+            // Important: we create internal node; left is the node polled first (smaller by comparator)
+            Node parent = new Node(left.freq + right.freq, left, right);
+            pq.add(parent);
+        }
+
+        Node root = pq.poll();
+
+        // 4) Generate codes (sorted by character using TreeMap for stable output)
+        Map<Character, String> codes = new TreeMap<>();
+        generateCodes(root, "", codes);
+
+        // 5) Print codes
+        for (Map.Entry<Character, String> e : codes.entrySet()) {
+            System.out.println(e.getKey() + ": " + e.getValue());
+        }
+
+        // 6) Encode text
+        StringBuilder encoded = new StringBuilder();
+        for (char c : text.toCharArray()) encoded.append(codes.get(c));
+        System.out.println("Encoded String: " + encoded.toString());
+        sc.close();
+    }
+}
+`
+            },
+            {
+                id: 22,
+                title: "Count Distinct Substrings",
+                code: `import java.util.*;
+
+public class Main {
+
+    // Inner TrieNode class
+    static class TrieNode {
+        TrieNode[] children = new TrieNode[26];
+    }
+
+    // Function to count distinct substrings
+    static int countDistinctSubstrings(String s) {
+        TrieNode root = new TrieNode();
+        int count = 0;
+
+        // Insert all substrings into the Trie
+        for (int i = 0; i < s.length(); i++) {
+            TrieNode current = root;
+            for (int j = i; j < s.length(); j++) {
+                int index = s.charAt(j) - 'a';
+                if (current.children[index] == null) {
+                    current.children[index] = new TrieNode();
+                    count++;
+                }
+                current = current.children[index];
+            }
+        }
+
+        return count;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine().trim();
+        System.out.println(countDistinctSubstrings(s));
+        sc.close();
+    }
+}`
+            },
+            {
+                id: 23,
+                title: "Count Total Words Stored in a Trie",
+                code: `import java.util.*;
+
+public class Main {
+
+    // Inner class representing a Trie Node
+    static class TrieNode {
+        TrieNode[] children = new TrieNode[26];
+        boolean isEndOfWord;
+    }
+
+    // Insert a word into Trie
+    static void insert(TrieNode root, String word) {
+        TrieNode current = root;
+        for (char c : word.toCharArray()) {
+            int index = c - 'a';
+            if (current.children[index] == null) {
+                current.children[index] = new TrieNode();
+            }
+            current = current.children[index];
+        }
+        current.isEndOfWord = true;
+    }
+
+    // Count total words in Trie
+    static int countWords(TrieNode root) {
+        if (root == null) return 0;
+        int count = root.isEndOfWord ? 1 : 0;
+        for (TrieNode child : root.children) {
+            count += countWords(child);
+        }
+        return count;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        TrieNode root = new TrieNode();
+        Set<String> uniqueWords = new HashSet<>();
+
+        for (int i = 0; i < n; i++) {
+            String word = sc.next();
+            uniqueWords.add(word);
+        }
+
+        for (String word : uniqueWords) {
+            insert(root, word);
+        }
+
+        System.out.println(countWords(root));
+        sc.close();
+    }
+}`
+            },
+            {
+                id: 24,
+                title: "Left View of a Binary Tree",
+                code: `import java.util.*;
+
+public class Main {
+
+    static class Node {
+        int data;
+        Node left, right;
+        Node(int data) {
+            this.data = data;
+            this.left = this.right = null;
+        }
+    }
+
+    // Function to build tree from level order input
+    static Node buildTree(Integer[] arr) {
+        if (arr.length == 0 || arr[0] == -1) return null;
+
+        Node root = new Node(arr[0]);
+        Queue<Node> q = new LinkedList<>();
+        q.add(root);
+
+        int i = 1;
+        while (!q.isEmpty() && i < arr.length) {
+            Node current = q.poll();
+
+            if (i < arr.length && arr[i] != -1) {
+                current.left = new Node(arr[i]);
+                q.add(current.left);
+            }
+            i++;
+
+            if (i < arr.length && arr[i] != -1) {
+                current.right = new Node(arr[i]);
+                q.add(current.right);
+            }
+            i++;
+        }
+        return root;
+    }
+
+    // Function to print left view
+    static void leftView(Node root) {
+        if (root == null) return;
+
+        Queue<Node> queue = new LinkedList<>();
+        queue.add(root);
+
+        while (!queue.isEmpty()) {
+            int size = queue.size();
+
+            for (int i = 1; i <= size; i++) {
+                Node temp = queue.poll();
+                // print the first node at each level
+                if (i == 1) {
+                    System.out.print(temp.data + " ");
+                }
+                if (temp.left != null) queue.add(temp.left);
+                if (temp.right != null) queue.add(temp.right);
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        Integer[] arr = new Integer[n];
+        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();
+
+        Node root = buildTree(arr);
+        leftView(root);
+        sc.close();
+    }
+}`
+            },
+            {
+                id: 25,
+                title: "Level Order Traversal of a Binary Tree",
+                code: `import java.util.*;
+
+public class Main {
+
+    static class Node {
+        int data;
+        Node left, right;
+
+        Node(int data) {
+            this.data = data;
+            this.left = this.right = null;
+        }
+    }
+
+    // Function to build a binary tree from level order input
+    static Node buildTree(Integer[] arr) {
+        if (arr.length == 0 || arr[0] == -1) return null;
+
+        Node root = new Node(arr[0]);
+        Queue<Node> queue = new LinkedList<>();
+        queue.add(root);
+
+        int i = 1;
+        while (!queue.isEmpty() && i < arr.length) {
+            Node current = queue.poll();
+
+            if (i < arr.length && arr[i] != -1) {
+                current.left = new Node(arr[i]);
+                queue.add(current.left);
+            }
+            i++;
+
+            if (i < arr.length && arr[i] != -1) {
+                current.right = new Node(arr[i]);
+                queue.add(current.right);
+            }
+            i++;
+        }
+        return root;
+    }
+
+    // Function to print level order traversal line by line
+    static void levelOrderTraversal(Node root) {
+        if (root == null) return;
+
+        Queue<Node> queue = new LinkedList<>();
+        queue.add(root);
+
+        while (!queue.isEmpty()) {
+            int size = queue.size();
+            for (int i = 0; i < size; i++) {
+                Node temp = queue.poll();
+                System.out.print(temp.data + " ");
+                if (temp.left != null) queue.add(temp.left);
+                if (temp.right != null) queue.add(temp.right);
+            }
+            System.out.println(); // new line for each level
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        Integer[] arr = new Integer[n];
+        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();
+
+        Node root = buildTree(arr);
+        levelOrderTraversal(root);
+        sc.close();
+    }
+}
+
+`
+            }
+        ];
+
+        function renderAll() {
+            const container = document.getElementById('practicalsWrapper');
+            const nav = document.getElementById('sidebarNav');
+            container.innerHTML = '';
+            nav.innerHTML = '';
+
+            practicals.forEach(p => {
+                const link = document.createElement('a');
+                link.href = `#prac-${p.id}`;
+                link.className = 'nav-item';
+                link.textContent = `P${p.id}: ${p.title}`;
+                nav.appendChild(link);
+
+                const card = document.createElement('div');
+                card.className = 'practical-card';
+                card.id = `prac-${p.id}`;
+                card.innerHTML = `
+                    <h2>${p.id}. ${p.title}</h2>
+                    <div class="code-window">
+                        <div class="window-header">
+                            <div class="window-controls">
+                                <div class="dot red"></div>
+                                <div class="dot yellow"></div>
+                                <div class="dot green"></div>
+                            </div>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        </div>
+                        <pre class="language-java line-numbers"><code>${escapeHtml(p.code)}</code></pre>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            Prism.highlightAll();
+        }
+
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        function copyCode(btn) {
+            const code = btn.closest('.code-window').querySelector('code').textContent;
+            const el = document.createElement('textarea');
+            el.value = code;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            const original = btn.innerText;
+            btn.innerText = 'Copied!';
+            setTimeout(() => btn.innerText = original, 2000);
+        }
+
+        // Search logic
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            document.querySelectorAll('.practical-card').forEach(card => {
+                const text = card.innerText.toLowerCase();
+                card.style.display = text.includes(term) ? 'block' : 'none';
+            });
+        });
+
+        // Scroll highlights
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.practical-card');
+            const navItems = document.querySelectorAll('.nav-item');
+            let current = "";
+
+            sections.forEach(s => {
+                if (window.pageYOffset >= s.offsetTop - 300) current = s.id;
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${current}`) item.classList.add('active');
+            });
+
+            const btn = document.getElementById('btnTop');
+            window.scrollY > 400 ? btn.classList.add('visible') : btn.classList.remove('visible');
+        });
+
+        renderAll();
+    </script>
+</body>
+
+</html>
